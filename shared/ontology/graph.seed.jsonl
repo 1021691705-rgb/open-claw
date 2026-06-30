@@ -1,0 +1,17 @@
+{"id":"agent_main","type":"agent","name":"{{MAIN_AGENT_NAME}}","role":"全能大脑 / 主控 / 调度 / 记忆 / HR 管理 / 总结"}
+{"id":"agent_xiaoyu","type":"agent","name":"{{XIAOYU_AGENT_NAME}}","role":"设计师 / 视觉表达 / 图片与海报设计 / 方案包装"}
+{"id":"wca_main","type":"wecom_account","accountId":"main","credentialRef":"channels.wecom.accounts.main"}
+{"id":"wca_xiaoyu","type":"wecom_account","accountId":"xiaoyu","credentialRef":"channels.wecom.accounts.xiaoyu"}
+{"id":"policy_file_storage_rules","type":"policy","name":"File Storage Rules"}
+{"id":"policy_agent_delegation_reporting","type":"policy","name":"Agent Delegation and Reporting"}
+{"id":"policy_agent_onboarding","type":"policy","name":"Agent Onboarding"}
+{"id":"policy_memory_separation","type":"policy","name":"Memory Separation"}
+{"from":"agent_main","relation":"uses_account","to":"wca_main"}
+{"from":"agent_xiaoyu","relation":"uses_account","to":"wca_xiaoyu"}
+{"from":"agent_main","relation":"governed_by","to":"policy_file_storage_rules"}
+{"from":"agent_main","relation":"governed_by","to":"policy_agent_delegation_reporting"}
+{"from":"agent_main","relation":"governed_by","to":"policy_agent_onboarding"}
+{"from":"agent_main","relation":"governed_by","to":"policy_memory_separation"}
+{"from":"agent_xiaoyu","relation":"governed_by","to":"policy_file_storage_rules"}
+{"from":"agent_xiaoyu","relation":"governed_by","to":"policy_agent_delegation_reporting"}
+{"from":"agent_xiaoyu","relation":"governed_by","to":"policy_memory_separation"}

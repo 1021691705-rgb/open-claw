@@ -1,0 +1,326 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "C:\\Users\\HTX\\.openclaw\\workspace",
+      "model": {
+        "primary": "studio-relay/gpt-5.5"
+      },
+      "imageModel": {
+        "primary": "studio-relay/gpt-5.5"
+      },
+      "compaction": {
+        "mode": "safeguard",
+        "reserveTokensFloor": "<REDACTED>",
+        "notifyUser": true,
+        "memoryFlush": {
+          "enabled": true,
+          "prompt": "Before compaction, silently preserve recovery-critical state. If there is active task work or recent decisions not already durable, append a concise checkpoint to memory/YYYY-MM-DD.md in the current workspace. Write only what is needed to resume after context loss: current task or goal; completed steps since the last durable checkpoint; in-progress step; next safest step; important file paths, commands, config fields, versions, hashes, and IDs; blockers, errors, failed attempts, and verification status; explicit user constraints, preferences, and do-not-do rules that affect the task. Do not write secrets, tokens, API keys, credentials, raw private transcripts, or large logs. Do not dump tool output. Do not create a checkpoint if nothing important changed or if the same state is already recorded. Keep it concise. Reply exactly NO_REPLY."
+        }
+      },
+      "memorySearch": {
+        "enabled": true,
+        "provider": "ollama",
+        "model": "nomic-embed-text",
+        "sources": [
+          "memory"
+        ],
+        "experimental": {
+          "sessionMemory": false
+        },
+        "remote": {
+          "baseUrl": "http://localhost:11434"
+        }
+      },
+      "mediaMaxMb": 100,
+      "timeoutSeconds": 900,
+      "subagents": {
+        "allowAgents": [
+          "*"
+        ]
+      },
+      "thinkingDefault": "medium"
+    },
+    "list": [
+      {
+        "id": "main",
+        "name": "小秘",
+        "workspace": "C:\\Users\\HTX\\.openclaw\\workspace"
+      },
+      {
+        "id": "xiaoyu",
+        "name": "小昱",
+        "workspace": "C:\\Users\\HTX\\.openclaw\\workspace-xiaoyu",
+        "agentDir": "C:\\Users\\HTX\\.openclaw\\agents\\xiaoyu\\agent"
+      },
+      {
+        "id": "xiaozeng",
+        "name": "小曾",
+        "description": "品牌/竞品蒸馏分析师：分析其他品牌并沉淀品牌、产品、视觉、商业模式等可复用洞察，服务公司业务。",
+        "workspace": "C:\\Users\\HTX\\.openclaw\\workspace-xiaozeng"
+      }
+    ]
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "<REDACTED>"
+    },
+    "port": 18789,
+    "bind": "loopback",
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "session": {
+    "dmScope": "per-peer",
+    "reset": {
+      "mode": "idle",
+      "idleMinutes": 10080
+    },
+    "agentToAgent": {
+      "maxPingPongTurns": 0
+    }
+  },
+  "tools": {
+    "profile": "full",
+    "sessions": {
+      "visibility": "all"
+    },
+    "agentToAgent": {
+      "enabled": true,
+      "allow": [
+        "*"
+      ]
+    }
+  },
+  "skills": {
+    "install": {
+      "nodeManager": "npm"
+    }
+  },
+  "wizard": {
+    "lastRunAt": "2026-06-29T17:14:54.337Z",
+    "lastRunVersion": "2026.5.26",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.5.26",
+    "lastTouchedAt": "2026-06-29T23:59:22.189Z"
+  },
+  "plugins": {
+    "entries": {
+      "wecom-openclaw-plugin": {
+        "enabled": true
+      },
+      "memory-core": {
+        "enabled": true,
+        "config": {
+          "dreaming": {
+            "enabled": true,
+            "timezone": "Asia/Shanghai",
+            "phases": {
+              "light": {
+                "enabled": true
+              },
+              "deep": {
+                "enabled": true
+              },
+              "rem": {
+                "enabled": true
+              }
+            }
+          }
+        }
+      },
+      "active-memory": {
+        "enabled": true,
+        "config": {
+          "enabled": true,
+          "promptStyle": "balanced",
+          "allowedChatTypes": [
+            "direct",
+            "group"
+          ],
+          "queryMode": "message",
+          "thinking": "off",
+          "timeoutMs": 8000,
+          "logging": true,
+          "maxSummaryChars": 220,
+          "recentUserTurns": 1,
+          "recentAssistantTurns": 0,
+          "recentUserChars": 240,
+          "recentAssistantChars": 120
+        }
+      },
+      "memory-wiki": {
+        "enabled": true
+      },
+      "browser": {
+        "enabled": true
+      }
+    },
+    "allow": [
+      "wecom-openclaw-plugin",
+      "active-memory",
+      "memory-core",
+      "memory-wiki",
+      "browser"
+    ],
+    "slots": {
+      "memory": "memory-core"
+    }
+  },
+  "messages": {
+    "visibleReplies": "automatic",
+    "groupChat": {
+      "visibleReplies": "automatic"
+    }
+  },
+  "models": {
+    "mode": "replace",
+    "providers": {
+      "studio-relay": {
+        "baseUrl": "https://ai.zhcn-vip-aoke.com/v1",
+        "apiKey": "<REDACTED>",
+        "api": "openai-completions",
+        "timeoutSeconds": 900,
+        "models": [
+          {
+            "id": "gpt-5.5",
+            "name": "gpt-5.5",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 272000,
+            "contextTokens": "<REDACTED>",
+            "maxTokens": "<REDACTED>",
+            "compat": {
+              "supportsReasoningEffort": true,
+              "supportsUsageInStreaming": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "channels": {
+    "wecom": {
+      "enabled": true,
+      "defaultAgent": "main",
+      "defaultAccount": "xiaomi",
+      "accounts": {
+        "dak": {
+          "botId": "<REDACTED>",
+          "secret": "<REDACTED>",
+          "enabled": false,
+          "allowFrom": [
+            "*"
+          ],
+          "groupPolicy": "allowlist",
+          "groupAllowFrom": [
+            "*"
+          ],
+          "dmPolicy": "allowlist"
+        },
+        "dalongxia": {
+          "botId": "<REDACTED>",
+          "secret": "<REDACTED>",
+          "enabled": false,
+          "allowFrom": [
+            "*"
+          ],
+          "groupPolicy": "allowlist",
+          "groupAllowFrom": [
+            "*"
+          ],
+          "dmPolicy": "allowlist"
+        },
+        "xiaomi": {
+          "botId": "<REDACTED>",
+          "secret": "<REDACTED>",
+          "enabled": true,
+          "allowFrom": [
+            "*"
+          ],
+          "groupPolicy": "allowlist",
+          "groupAllowFrom": [
+            "*"
+          ],
+          "dmPolicy": "allowlist"
+        },
+        "xiaoyu": {
+          "botId": "<REDACTED>",
+          "secret": "<REDACTED>",
+          "enabled": true,
+          "allowFrom": [
+            "*"
+          ],
+          "groupPolicy": "allowlist",
+          "groupAllowFrom": [
+            "*"
+          ],
+          "dmPolicy": "allowlist"
+        },
+        "xiaozeng": {
+          "botId": "<REDACTED>",
+          "secret": "<REDACTED>",
+          "enabled": true,
+          "allowFrom": [
+            "*"
+          ],
+          "groupPolicy": "allowlist",
+          "groupAllowFrom": [
+            "*"
+          ],
+          "dmPolicy": "allowlist"
+        }
+      },
+      "media": {
+        "maxBytes": 104857600
+      }
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "wecom",
+        "accountId": "xiaomi"
+      }
+    },
+    {
+      "agentId": "xiaoyu",
+      "match": {
+        "channel": "wecom",
+        "accountId": "xiaoyu"
+      }
+    },
+    {
+      "agentId": "xiaozeng",
+      "match": {
+        "channel": "wecom",
+        "accountId": "xiaozeng"
+      }
+    }
+  ],
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "self-improvement": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "browser": {
+    "enabled": true,
+    "defaultProfile": "openclaw",
+    "headless": false
+  }
+}

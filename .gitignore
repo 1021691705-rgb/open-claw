@@ -1,0 +1,29 @@
+﻿# Never commit runtime secrets/state
+openclaw.json
+openclaw.json.*
+*.bak
+*.last-good
+*.log
+*.tmp
+.env
+.env.*
+
+# Runtime/private state
+logs/
+backups/
+cron/
+tasks/
+delivery-queue/
+session-delivery-queue/
+media/
+npm/
+work/
+**/sessions/
+**/models.json
+**/.dreams/
+**/.openclaw/
+wiki/main/.openclaw-wiki/cache/
+wiki/main/.openclaw-wiki/log.jsonl
+wiki/main/.openclaw-wiki/state.json
+**/*secret*
+**/*token*

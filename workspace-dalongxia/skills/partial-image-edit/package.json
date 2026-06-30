@@ -1,0 +1,14 @@
+{
+  "name": "openclaw-partial-image-edit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local crop and stitch helpers for OpenClaw partial image editing.",
+  "scripts": {
+    "check": "node scripts/check_deps.js",
+    "crop-stitch": "node scripts/crop_and_stitch.js",
+    "gate": "node scripts/partial_edit_gate.js"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  }
+}

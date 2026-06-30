@@ -1,0 +1,36 @@
+# OpenClaw 企业微信 AI 工作室 ontology schema seed
+# This is a minimal seed. The ontology skill may extend/normalize it during initialization.
+
+entityTypes:
+  agent:
+    description: OpenClaw agent
+  wecom_account:
+    description: WeCom bot/account binding, without secrets
+  policy:
+    description: Durable policy or standard
+  wecom_direct:
+    description: Verified WeCom direct surface
+  wecom_group:
+    description: Verified WeCom group surface
+  session:
+    description: Verified OpenClaw session
+
+relationTypes:
+  uses_account:
+    from: agent
+    to: wecom_account
+  governed_by:
+    from: agent
+    to: policy
+  communicates_with:
+    from: agent
+    to: [wecom_direct, wecom_group]
+  has_session:
+    from: agent
+    to: session
+  targets_direct:
+    from: wecom_direct
+    to: session
+  targets_group:
+    from: wecom_group
+    to: session
